@@ -10,7 +10,7 @@ Educational institutions lose students to dropout every year. This project flags
 
 UCI "Predict Students' Dropout and Academic Success" dataset — 4,424 students, 35 features (academic, demographic, and socio-economic), originally a 3-class target (Dropout/Enrolled/Graduate), simplified here to binary (Dropout vs Not Dropout) for early-warning purposes.
 
-Source: https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success
+Source: https://www.kaggle.com/datasets/thedevastator/higher-education-predictors-of-student-retention (mirrors the UCI "Predict Students' Dropout and Academic Success" dataset, DOI: 10.24432/C5MC89)
 
 ## Approach
 
