@@ -46,4 +46,4 @@ def predict():
         prediction_text=f"{prediction} ({risk_score:.1f}% dropout risk)"
     )
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
