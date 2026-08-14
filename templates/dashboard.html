@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="hero">
+    <span class="eyebrow">Early-warning ML model</span>
+    <h1>Catch <em>dropout risk</em> before it happens.</h1>
+    <p>DropoutGuard reads a student's semester performance and financial status, then flags who needs support — before it's too late to help.</p>
+    <a href="/predict" class="btn btn-primary btn-lg mt-3">Run a Prediction →</a>
+</div>
+
+<div class="stats-row">
+    <div class="stat-pill"><div class="num">87%</div><div class="label">Model accuracy</div></div>
+    <div class="stat-pill"><div class="num">70%</div><div class="label">Dropout recall</div></div>
+    <div class="stat-pill"><div class="num">4,424</div><div class="label">Students trained on</div></div>
+    <div class="stat-pill"><div class="num">{{ total_predictions }}</div><div class="label">Predictions logged</div></div>
+</div>
+
+<div class="section-title">
+    <div class="eyebrow">Model insight</div>
+    <h2>What actually drives the prediction</h2>
+</div>
+<div class="card p-4 mb-5" style="max-width:900px;">
+    <img src="{{ url_for('static', filename='images/feature_importance.png') }}" class="img-fluid rounded" alt="Feature importance">
+</div>
+
+<div class="section-title">
+    <div class="eyebrow">Model performance</div>
+    <h2>How reliable is it?</h2>
+</div>
+<div class="card p-4 mb-5" style="max-width:600px;">
+    <img src="{{ url_for('static', filename='images/confusion_matrix.png') }}" class="img-fluid rounded" alt="Confusion matrix">
+</div>
+
+{% endblock %}

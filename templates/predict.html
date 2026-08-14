@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card shadow-lg p-5">
+    <h2 class="text-center mb-2">Run a Prediction</h2>
+    <p class="text-center subtitle mb-4">Enter a student's academic and financial record</p>
+
+    <form action="/predict" method="POST">
+    <div class="row">
+        <div class="col-md-6 mb-3"><label>Semester 1 - Units Enrolled</label>
+            <input type="number" class="form-control" name="sem1_enrolled" required></div>
+        <div class="col-md-6 mb-3"><label>Semester 1 - Units Approved</label>
+            <input type="number" class="form-control" name="sem1_approved" required></div>
+        <div class="col-md-6 mb-3"><label>Semester 1 - Average Grade</label>
+            <input type="number" step="0.1" class="form-control" name="sem1_grade" required></div>
+        <div class="col-md-6 mb-3"><label>Semester 1 - Evaluations Taken</label>
+            <input type="number" class="form-control" name="sem1_evaluations" required></div>
+        <div class="col-md-6 mb-3"><label>Semester 2 - Units Enrolled</label>
+            <input type="number" class="form-control" name="sem2_enrolled" required></div>
+        <div class="col-md-6 mb-3"><label>Semester 2 - Units Approved</label>
+            <input type="number" class="form-control" name="sem2_approved" required></div>
+        <div class="col-md-6 mb-3"><label>Semester 2 - Average Grade</label>
+            <input type="number" step="0.1" class="form-control" name="sem2_grade" required></div>
+        <div class="col-md-6 mb-3"><label>Semester 2 - Evaluations Taken</label>
+            <input type="number" class="form-control" name="sem2_evaluations" required></div>
+        <div class="col-md-6 mb-3"><label>Tuition Fees Up To Date</label>
+            <select class="form-select" name="tuition_up_to_date">
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select></div>
+        <div class="col-md-6 mb-4"><label>Age at Enrollment</label>
+            <input type="number" class="form-control" name="age" required></div>
+    </div>
+    <div class="text-center mt-4">
+        <button type="submit" class="btn btn-primary btn-lg px-5">Predict Risk</button>
+    </div>
+    </form>
+
+    {% if prediction_text %}
+    <hr class="my-5" style="border-color:#334155;">
+    <div class="text-center">
+        <h3>Prediction</h3>
+        <h1 class="display-4 {{ 'text-danger' if prediction == 'Dropout' else 'text-success' }}">
+            {{ prediction_text }}
+        </h1>
+    </div>
+    <div class="mt-4">
+        <h4>Suggested next steps</h4>
+        <ul class="suggestion-list">
+        {% for s in suggestions %}
+            <li>{{ s }}</li>
+        {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
